@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMX Dividend Explorer</title>
+    <!-- Modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="app-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-chart-line logo-icon"></i>
+                <h1>TMX Dividend Explorer</h1>
+            </div>
+            <p class="subtitle">Instantly retrieve dividend history and currency for any TMX-listed stock symbol</p>
+        </header>
+
+        <section class="search-section card">
+            <form id="search-form" class="search-bar">
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-search search-icon"></i>
+                    <input type="text" id="symbol-input" placeholder="Enter stock symbol (e.g. TRP, ENB, BNS)..." autocomplete="off" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="search-button">
+                    <span class="btn-text">Search</span>
+                    <i class="fa-solid fa-arrow-right btn-icon"></i>
+                </button>
+            </form>
+            <div class="quick-links">
+                <span class="quick-links-label">Quick Search:</span>
+                <div class="tags-container">
+                    <button class="tag" type="button" data-symbol="TRP">TRP</button>
+                    <button class="tag" type="button" data-symbol="ENB">ENB</button>
+                    <button class="tag" type="button" data-symbol="BNS">BNS</button>
+                    <button class="tag" type="button" data-symbol="BCE">BCE</button>
+                    <button class="tag" type="button" data-symbol="RY">RY</button>
+                    <button class="tag" type="button" data-symbol="TD">TD</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loader Skeleton -->
+        <section id="loader" class="loader-container hidden">
+            <div class="skeleton-card card">
+                <div class="skeleton-header">
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-subtitle"></div>
+                </div>
+                <div class="skeleton-grid">
+                    <div class="skeleton skeleton-box"></div>
+                    <div class="skeleton skeleton-box"></div>
+                </div>
+                <div class="skeleton skeleton-table"></div>
+            </div>
+        </section>
+
+        <!-- Error Card -->
+        <section id="error-card" class="error-container card hidden">
+            <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+            <h3 id="error-title">No results found</h3>
+            <p id="error-message">We couldn't retrieve dividend data for the symbol you specified.</p>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-container hidden">
+            <div class="results-grid">
+                <!-- Stock Details Card -->
+                <div class="card stock-details-card">
+                    <div class="card-header">
+                        <span class="badge" id="stock-exchange">Toronto Stock Exchange</span>
+                        <h2 id="stock-name">TC Energy Corporation</h2>
+                        <div class="stock-symbol-tag" id="stock-symbol">TRP</div>
+                    </div>
+                    <div class="stock-price-row">
+                        <span class="price-label">Current Price</span>
+                        <div class="price-val-wrap">
+                            <span class="price-value" id="stock-price">$93.92</span>
+                            <span class="price-currency" id="stock-currency">CAD</span>
+                        </div>
+                        <span class="price-change positive" id="stock-change">+0.45%</span>
+                    </div>
+                </div>
+
+                <!-- Dividend Highlight Card -->
+                <div class="card dividend-highlight-card">
+                    <div class="card-header">
+                        <i class="fa-solid fa-money-bill-trend-up highlight-icon"></i>
+                        <h3>Latest Dividend</h3>
+                    </div>
+                    <div class="highlight-grid">
+                        <div class="highlight-box">
+                            <span class="highlight-label">Amount</span>
+                            <span class="highlight-value" id="latest-div-amount">$0.8775</span>
+                        </div>
+                        <div class="highlight-box">
+                            <span class="highlight-label">Currency</span>
+                            <span class="highlight-value text-glow" id="latest-div-currency">CAD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dividend History Table Card -->
+            <div class="card table-card">
+                <div class="table-card-header">
+                    <div class="title-wrap">
+                        <i class="fa-solid fa-history section-icon"></i>
+                        <h3>Latest Dividend History</h3>
+                    </div>
+                    <span class="info-tag"><i class="fa-solid fa-circle-info"></i> Displaying latest 2 payouts</span>
+                </div>
+                <div class="table-wrapper">
+                    <table class="dividend-table">
+                        <thead>
+                            <tr>
+                                <th>Ex-Div Date</th>
+                                <th>Amount</th>
+                                <th>Currency</th>
+                                <th>Declaration Date</th>
+                                <th>Record Date</th>
+                                <th>Payable Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dividend-rows">
+                            <!-- JS will inject rows here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer-info">
+        <p>TMX Dividend Explorer &copy; 2026. Data sourced from TMX Money.</p>
+    </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
